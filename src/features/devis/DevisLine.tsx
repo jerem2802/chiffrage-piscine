@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import type { LigneDevis } from '../../types/devis';
-import { formatEuros } from '../../utils/format';
+import { formatEuros, hexRgba } from '../../utils/format';
 
 interface DevisLineProps {
   ligne: LigneDevis;
@@ -45,8 +45,8 @@ export function DevisLine({ ligne, onModifier, onSupprimer }: DevisLineProps) {
           DESKTOP — grille inline éditable
       ══════════════════════════════════════ */}
       <div className="devis-line desktop-only" style={familleColor ? {
-        borderLeft: `4px solid ${familleColor}`,
-        background: `${familleColor}10`,
+        borderLeft: `5px solid ${familleColor}`,
+        background: hexRgba(familleColor, 0.08),
       } : undefined}>
         <div className="dg-col-desig">
           <input className="line-input line-designation" value={ligne.designation}
@@ -94,7 +94,7 @@ export function DevisLine({ ligne, onModifier, onSupprimer }: DevisLineProps) {
             onKeyDown={(e) => e.key === 'Enter' && setEditing(true)}
             style={familleColor ? {
               borderLeft: `5px solid ${familleColor}`,
-              background: `${familleColor}0D`,
+              background: hexRgba(familleColor, 0.07),
             } : undefined}>
             <div className="dlm-view-main">
               <span className="dlm-designation">{ligne.designation || <em>Sans désignation</em>}</span>

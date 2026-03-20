@@ -1,5 +1,5 @@
 import type { Article } from '../../types/article';
-import { formatEuros } from '../../utils/format';
+import { formatEuros, hexRgba } from '../../utils/format';
 
 interface SearchSuggestionProps {
   article: Article;
@@ -7,16 +7,19 @@ interface SearchSuggestionProps {
 }
 
 export function SearchSuggestion({ article, onSelect }: SearchSuggestionProps) {
+  const c = article.familleColor;
+
   return (
-    <button className="suggestion-item" onClick={() => onSelect(article)} type="button">
+    <button className="suggestion-item" onClick={() => onSelect(article)} type="button"
+      style={{ borderLeft: `4px solid ${c}` }}>
       <div className="suggestion-designation">{article.designation}</div>
       <div className="suggestion-meta">
         <span
           className="suggestion-famille"
           style={{
-            background: article.familleColor + '18',
-            color: article.familleColor,
-            borderColor: article.familleColor + '40',
+            background: hexRgba(c, 0.15),
+            color: c,
+            borderColor: hexRgba(c, 0.35),
           }}
         >
           {article.familleLabel}
