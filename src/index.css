@@ -606,9 +606,6 @@ select.input-field {
   font-size: 13px;
 }
 
-/* Colonnes desktop */
---dg-cols: 1fr 95px 80px 105px 105px 105px 36px;
-
 .devis-grid-wrapper {
   width: 100%;
 }

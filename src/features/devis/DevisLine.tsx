@@ -44,7 +44,10 @@ export function DevisLine({ ligne, onModifier, onSupprimer }: DevisLineProps) {
       {/* ══════════════════════════════════════
           DESKTOP — grille inline éditable
       ══════════════════════════════════════ */}
-      <div className="devis-line desktop-only" style={familleColor ? { borderLeft: `3px solid ${familleColor}` } : undefined}>
+      <div className="devis-line desktop-only" style={familleColor ? {
+        borderLeft: `4px solid ${familleColor}`,
+        background: `${familleColor}10`,
+      } : undefined}>
         <div className="dg-col-desig">
           <input className="line-input line-designation" value={ligne.designation}
             onChange={(e) => onModifier(ligne.id, { designation: e.target.value })}
@@ -89,7 +92,10 @@ export function DevisLine({ ligne, onModifier, onSupprimer }: DevisLineProps) {
         {!editing && (
           <div className="dlm-view" onClick={() => setEditing(true)} role="button" tabIndex={0}
             onKeyDown={(e) => e.key === 'Enter' && setEditing(true)}
-            style={familleColor ? { borderLeft: `4px solid ${familleColor}` } : undefined}>
+            style={familleColor ? {
+              borderLeft: `5px solid ${familleColor}`,
+              background: `${familleColor}0D`,
+            } : undefined}>
             <div className="dlm-view-main">
               <span className="dlm-designation">{ligne.designation || <em>Sans désignation</em>}</span>
               <span className="dlm-total">{formatEuros(total)}</span>
