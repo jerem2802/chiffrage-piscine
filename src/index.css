@@ -571,6 +571,12 @@ select.input-field {
   font-size: 12px;
 }
 
+.suggestion-sous-famille {
+  font-size: 11px;
+  color: var(--text-light);
+  font-style: italic;
+}
+
 .suggestions-empty {
   padding: 16px 18px;
   color: var(--text-muted);

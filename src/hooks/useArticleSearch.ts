@@ -19,11 +19,16 @@ export function useArticleSearch() {
     if (q.length < 2) return [];
 
     return CATALOGUE.filter((a) => {
-      const ref = normalise(a.reference);
-      const des = normalise(a.designation);
-      const fam = normalise(a.famille);
-      return ref.includes(q) || des.includes(q) || fam.includes(q);
-    }).slice(0, 8);
+      const fields = [
+        a.reference,
+        a.designation,
+        a.familleLabel,
+        a.sousFamille ?? '',
+        a.searchText ?? '',
+        ...(a.aliases ?? []),
+      ].map(normalise);
+      return fields.some((f) => f.includes(q));
+    }).slice(0, 12);
   }, [query]);
 
   const reset = () => setQuery('');

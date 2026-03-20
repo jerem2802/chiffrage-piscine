@@ -3,6 +3,8 @@ export interface Article {
   reference: string;
   designation: string;
   famille: string;
+  familleLabel: string;
+  familleColor: string;
   sousFamille?: string;
   unite: string;
   fournisseur: string;
@@ -11,6 +13,8 @@ export interface Article {
   prixNetHT: number;
   margePct: number;
   prixVenteHT: number;
+  searchText?: string;
+  aliases?: string[];
   notes?: string;
 }
 

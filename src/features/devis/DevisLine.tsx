@@ -36,12 +36,15 @@ export function DevisLine({ ligne, onModifier, onSupprimer }: DevisLineProps) {
     forfait: 'Forfait',
   };
 
+  const familleColor = ligne.article?.familleColor;
+  const familleLabel = ligne.article?.familleLabel;
+
   return (
     <>
       {/* ══════════════════════════════════════
           DESKTOP — grille inline éditable
       ══════════════════════════════════════ */}
-      <div className="devis-line desktop-only">
+      <div className="devis-line desktop-only" style={familleColor ? { borderLeft: `3px solid ${familleColor}` } : undefined}>
         <div className="dg-col-desig">
           <input className="line-input line-designation" value={ligne.designation}
             onChange={(e) => onModifier(ligne.id, { designation: e.target.value })}
@@ -85,13 +88,21 @@ export function DevisLine({ ligne, onModifier, onSupprimer }: DevisLineProps) {
         {/* Mode vue */}
         {!editing && (
           <div className="dlm-view" onClick={() => setEditing(true)} role="button" tabIndex={0}
-            onKeyDown={(e) => e.key === 'Enter' && setEditing(true)}>
+            onKeyDown={(e) => e.key === 'Enter' && setEditing(true)}
+            style={familleColor ? { borderLeft: `4px solid ${familleColor}` } : undefined}>
             <div className="dlm-view-main">
               <span className="dlm-designation">{ligne.designation || <em>Sans désignation</em>}</span>
               <span className="dlm-total">{formatEuros(total)}</span>
             </div>
             <div className="dlm-view-sub">
-              <span className="dlm-badge">{typeLabel[ligne.type]}</span>
+              {familleLabel && (
+              <span className="dlm-badge dlm-badge-famille" style={{
+                background: familleColor + '18',
+                color: familleColor,
+                borderColor: familleColor + '40',
+              }}>{familleLabel}</span>
+            )}
+            <span className="dlm-badge">{typeLabel[ligne.type]}</span>
               <span className="dlm-qty">
                 {ligne.quantite} {ligne.article?.unite ?? 'u'} × {formatEuros(ligne.prixVenteHT)}
               </span>

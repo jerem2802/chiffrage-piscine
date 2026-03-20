@@ -1,8 +1,6 @@
 /**
  * Catalogue produits — Fournisseur : Aqua Fermeture
- *
  * Source : articles.json
- * prixVenteHT initialisé = prixNetHT (à ajuster par ligne dans le chiffrage)
  */
 
 import type { Article } from '../types/article';
@@ -10,7 +8,9 @@ import rawData from './articles.json';
 
 interface RawArticle {
   id: string;
-  family: string;
+  familyKey: string;
+  familyLabel: string;
+  familyColor: string;
   subFamily?: string;
   reference: string;
   designation: string;
@@ -18,6 +18,8 @@ interface RawArticle {
   pricePublicHt: number;
   discountPct: number;
   priceNetHt: number;
+  searchText?: string;
+  aliases?: string[];
   notes?: string;
 }
 
@@ -25,7 +27,9 @@ export const ARTICLES_SAMPLE: Article[] = (rawData as RawArticle[]).map((a) => (
   id: a.id,
   reference: a.reference ?? '',
   designation: a.designation,
-  famille: a.family.toLowerCase(),
+  famille: a.familyKey,
+  familleLabel: a.familyLabel,
+  familleColor: a.familyColor,
   sousFamille: a.subFamily,
   unite: a.unit,
   fournisseur: 'Aqua Fermeture',
@@ -34,5 +38,7 @@ export const ARTICLES_SAMPLE: Article[] = (rawData as RawArticle[]).map((a) => (
   prixNetHT: a.priceNetHt,
   margePct: 0,
   prixVenteHT: a.priceNetHt,
+  searchText: a.searchText,
+  aliases: a.aliases,
   notes: a.notes,
 }));
