@@ -586,8 +586,9 @@ select.input-field {
 }
 
 /* =========================================================
-   TABLEAU DE CHIFFRAGE
+   TABLEAU DE CHIFFRAGE — CSS Grid
    ========================================================= */
+
 .devis-empty {
   padding: 40px 24px;
   text-align: center;
@@ -599,48 +600,66 @@ select.input-field {
   font-size: 13px;
 }
 
-.devis-table-wrapper { overflow-x: auto; }
+/* Colonnes desktop */
+--dg-cols: 1fr 95px 80px 105px 105px 105px 36px;
 
-.devis-table {
+.devis-grid-wrapper {
   width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
 }
 
-.devis-table th {
-  padding: 10px 10px;
-  text-align: left;
+.devis-grid-head {
+  display: grid;
+  grid-template-columns: 1fr 95px 80px 105px 105px 105px 36px;
+  padding: 8px 12px;
+  background: var(--surface-subtle);
+  border-bottom: 2px solid var(--border);
   font-size: 10.5px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.6px;
   color: var(--text-light);
-  background: var(--surface-subtle);
-  border-bottom: 2px solid var(--border);
   white-space: nowrap;
 }
 
-.devis-table td {
-  padding: 7px 8px;
-  border-bottom: 1px solid var(--border-light);
-  vertical-align: middle;
+.devis-grid-body {
+  display: flex;
+  flex-direction: column;
 }
 
-.devis-line:hover td { background: #F5F8FF; }
+.devis-line {
+  display: grid;
+  grid-template-columns: 1fr 95px 80px 105px 105px 105px 36px;
+  align-items: center;
+  padding: 4px 12px;
+  border-bottom: 1px solid var(--border-light);
+  gap: 4px;
+  transition: background .1s;
+}
 
-.col-designation { width: 35%; min-width: 180px; }
-.col-type        { width: 95px; }
-.col-unite       { width: 55px; text-align: center; font-size: 11px; color: var(--text-muted); }
-.col-qte         { width: 65px; }
-.col-achat       { width: 105px; }
-.col-vente       { width: 105px; }
-.col-total       { width: 110px; text-align: right; font-weight: 700; white-space: nowrap; color: var(--text); }
-.col-actions     { width: 36px; text-align: center; }
+.devis-line:hover { background: #F5F8FF; }
+.devis-line:last-child { border-bottom: none; }
 
+/* Cellules */
+.dg-col-desig  { min-width: 0; }
+.dg-col-type   {}
+.dg-col-qte    { display: flex; align-items: center; gap: 3px; }
+.dg-col-achat  {}
+.dg-col-vente  {}
+.dg-col-total  { text-align: right; font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; padding-right: 4px; }
+.dg-col-act    { display: flex; align-items: center; justify-content: center; }
+
+.line-unite-badge {
+  font-size: 10px;
+  color: var(--text-light);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Inputs dans les lignes */
 .line-input {
   border: 1px solid transparent;
   border-radius: var(--r-xs);
-  padding: 5px 8px;
+  padding: 5px 7px;
   font-size: 13px;
   font-family: var(--font);
   color: var(--text);
@@ -665,14 +684,13 @@ select.input-field {
 
 .line-number {
   text-align: right;
-  width: 90px;
   font-variant-numeric: tabular-nums;
 }
 
 .line-select {
   border: 1px solid transparent;
   border-radius: var(--r-xs);
-  padding: 5px 24px 5px 8px;
+  padding: 5px 22px 5px 7px;
   font-size: 12px;
   font-family: var(--font);
   color: var(--text);
@@ -683,7 +701,7 @@ select.input-field {
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12'%3E%3Cpath fill='%2393A3B5' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 7px center;
+  background-position: right 6px center;
   transition: border-color .12s, background .12s;
 }
 
@@ -691,7 +709,7 @@ select.input-field {
 .line-select:hover:not(:focus) { border-color: var(--border); background-color: var(--surface-subtle); }
 
 .devis-table-footer {
-  padding: 11px 14px;
+  padding: 10px 14px;
   border-top: 1px solid var(--border-light);
   background: var(--surface-subtle);
 }
@@ -1200,106 +1218,103 @@ html, body {
     grid-template-columns: 1fr;
   }
 
-  /* Table → carte par ligne */
-  .devis-table-wrapper {
-    overflow-x: visible;
-  }
-
-  .devis-table,
-  .devis-table tbody {
-    display: block;
-    width: 100%;
-  }
-
-  .devis-table thead {
+  /* Grille chiffrage → cartes mobile */
+  .devis-grid-head {
     display: none;
   }
 
   .devis-line {
     display: grid;
-    grid-template-columns: 1fr auto auto auto 32px;
-    grid-template-rows: auto auto;
-    column-gap: 4px;
-    row-gap: 4px;
-    padding: 10px 12px;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto auto;
+    gap: 6px 8px;
+    padding: 12px 14px;
     border-bottom: 1px solid var(--border-light);
   }
 
-  .devis-line:hover {
-    background: #F5F8FF;
+  /* Ligne 1 : désignation (pleine largeur) | bouton suppr */
+  .dg-col-desig {
+    grid-column: 1;
+    grid-row: 1;
   }
 
-  /* Ligne 1 : désignation + suppr */
-  .col-designation {
-    grid-column: 1 / 5;
+  .dg-col-act {
+    grid-column: 2;
     grid-row: 1;
-    padding: 0;
-  }
-
-  .col-actions {
-    grid-column: 5;
-    grid-row: 1;
-    padding: 0;
     display: flex;
     align-items: center;
-    justify-content: center;
   }
 
-  /* Ligne 2 : type | qte | vente | total */
-  .col-type {
+  /* Ligne 2 : Type | Qté */
+  .dg-col-type {
     grid-column: 1;
     grid-row: 2;
-    padding: 0;
+    display: flex;
+    align-items: center;
   }
 
-  .col-qte {
+  .dg-col-qte {
     grid-column: 2;
     grid-row: 2;
-    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    justify-content: flex-end;
   }
 
-  .col-vente {
-    grid-column: 3;
-    grid-row: 2;
-    padding: 0;
+  /* Ligne 3 : Prix vente | Total */
+  .dg-col-vente {
+    grid-column: 1;
+    grid-row: 3;
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
 
-  .col-total {
-    grid-column: 4 / 6;
-    grid-row: 2;
-    padding: 0;
+  .dg-col-vente::before {
+    content: "PV HT";
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .dg-col-total {
+    grid-column: 2;
+    grid-row: 3;
     text-align: right;
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
   }
 
-  /* Colonnes cachées */
-  .col-unite,
-  .col-achat {
-    display: none !important;
+  /* Prix achat masqué sur mobile */
+  .dg-col-achat {
+    display: none;
   }
 
-  /* Inputs dans la table */
+  /* Inputs dans les cartes */
   .devis-line .line-input {
-    font-size: 12px;
-    padding: 4px 6px;
+    font-size: 13px;
+    padding: 6px 8px;
   }
 
   .devis-line .line-number {
-    width: 64px;
+    width: 70px;
   }
 
   .devis-line .line-select {
-    font-size: 11px;
-    padding: 4px 20px 4px 6px;
-    width: 100%;
-  }
-
-  /* Footer table */
-  .devis-table-footer {
-    padding: 10px 12px;
+    font-size: 12px;
+    padding: 6px 22px 6px 8px;
+    width: auto;
+    min-width: 110px;
   }
 
   /* MainOeuvre compact */

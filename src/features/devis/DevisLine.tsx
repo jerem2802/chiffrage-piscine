@@ -1,4 +1,3 @@
-
 import type { LigneDevis } from '../../types/devis';
 import { formatEuros } from '../../utils/format';
 
@@ -12,76 +11,74 @@ export function DevisLine({ ligne, onModifier, onSupprimer }: DevisLineProps) {
   const total = ligne.quantite * ligne.prixVenteHT;
 
   return (
-    <tr className="devis-line">
-      <td className="col-designation">
+    <div className="devis-line">
+
+      {/* Désignation */}
+      <div className="dg-col-desig">
         <input
           className="line-input line-designation"
           value={ligne.designation}
           onChange={(e) => onModifier(ligne.id, { designation: e.target.value })}
           placeholder="Désignation"
         />
-      </td>
-      <td className="col-type">
+      </div>
+
+      {/* Type */}
+      <div className="dg-col-type">
         <select
           className="line-select"
           value={ligne.type}
-          onChange={(e) =>
-            onModifier(ligne.id, { type: e.target.value as LigneDevis['type'] })
-          }
+          onChange={(e) => onModifier(ligne.id, { type: e.target.value as LigneDevis['type'] })}
         >
           <option value="fourniture">Fourniture</option>
           <option value="pose">Pose</option>
           <option value="forfait">Forfait</option>
         </select>
-      </td>
-      <td className="col-unite">{ligne.article?.unite ?? '—'}</td>
-      <td className="col-qte">
+      </div>
+
+      {/* Quantité */}
+      <div className="dg-col-qte">
         <input
           className="line-input line-number"
-          type="number"
-          min={0}
-          step={0.1}
+          type="number" min={0} step={0.1}
           value={ligne.quantite}
-          onChange={(e) =>
-            onModifier(ligne.id, { quantite: parseFloat(e.target.value) || 0 })
-          }
+          onChange={(e) => onModifier(ligne.id, { quantite: parseFloat(e.target.value) || 0 })}
         />
-      </td>
-      <td className="col-achat">
+        {ligne.article?.unite && (
+          <span className="line-unite-badge">{ligne.article.unite}</span>
+        )}
+      </div>
+
+      {/* Prix achat */}
+      <div className="dg-col-achat">
         <input
           className="line-input line-number"
-          type="number"
-          min={0}
-          step={0.01}
+          type="number" min={0} step={0.01}
           value={ligne.prixAchatHT}
-          onChange={(e) =>
-            onModifier(ligne.id, { prixAchatHT: parseFloat(e.target.value) || 0 })
-          }
+          onChange={(e) => onModifier(ligne.id, { prixAchatHT: parseFloat(e.target.value) || 0 })}
         />
-      </td>
-      <td className="col-vente">
+      </div>
+
+      {/* Prix vente */}
+      <div className="dg-col-vente">
         <input
           className="line-input line-number"
-          type="number"
-          min={0}
-          step={0.01}
+          type="number" min={0} step={0.01}
           value={ligne.prixVenteHT}
-          onChange={(e) =>
-            onModifier(ligne.id, { prixVenteHT: parseFloat(e.target.value) || 0 })
-          }
+          onChange={(e) => onModifier(ligne.id, { prixVenteHT: parseFloat(e.target.value) || 0 })}
         />
-      </td>
-      <td className="col-total">{formatEuros(total)}</td>
-      <td className="col-actions">
-        <button
-          className="btn-icon-only btn-danger"
-          onClick={() => onSupprimer(ligne.id)}
-          title="Supprimer"
-          type="button"
-        >
-          ✕
-        </button>
-      </td>
-    </tr>
+      </div>
+
+      {/* Total */}
+      <div className="dg-col-total">
+        {formatEuros(total)}
+      </div>
+
+      {/* Supprimer */}
+      <div className="dg-col-act">
+        <button className="btn-icon-only btn-danger" onClick={() => onSupprimer(ligne.id)} type="button" title="Supprimer">✕</button>
+      </div>
+
+    </div>
   );
 }
