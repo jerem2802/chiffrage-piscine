@@ -44,21 +44,11 @@ export function MainOeuvre({
         {mainOeuvre.actif && (
           <div className="mo-mode">
             <label>
-              <input
-                type="radio"
-                value="poste"
-                checked={mainOeuvre.mode === 'poste'}
-                onChange={() => onUpdate({ mode: 'poste' })}
-              />
+              <input type="radio" value="poste" checked={mainOeuvre.mode === 'poste'} onChange={() => onUpdate({ mode: 'poste' })} />
               Par ligne
             </label>
             <label>
-              <input
-                type="radio"
-                value="forfait"
-                checked={mainOeuvre.mode === 'forfait'}
-                onChange={() => onUpdate({ mode: 'forfait' })}
-              />
+              <input type="radio" value="forfait" checked={mainOeuvre.mode === 'forfait'} onChange={() => onUpdate({ mode: 'forfait' })} />
               Forfait global
             </label>
           </div>
@@ -71,9 +61,7 @@ export function MainOeuvre({
           <div className="input-wrapper">
             <input
               className="input-field"
-              type="number"
-              min={0}
-              step={10}
+              type="number" min={0} step={10}
               value={mainOeuvre.forfaitTotal}
               onChange={(e) => onUpdate({ forfaitTotal: parseFloat(e.target.value) || 0 })}
             />
@@ -85,76 +73,58 @@ export function MainOeuvre({
       {mainOeuvre.actif && mainOeuvre.mode === 'poste' && (
         <div className="mo-postes">
           {mainOeuvre.lignes.map((ligne) => (
-            <div key={ligne.id} className="mo-poste-row">
+            <div key={ligne.id} className="mo-poste-card">
 
-              {/* Désignation */}
-              <input
-                className="line-input mo-poste-nom"
-                value={ligne.poste}
-                onChange={(e) => onModifierPoste(ligne.id, { poste: e.target.value })}
-                placeholder="Description (ex: Pose liner)"
-              />
+              {/* Ligne 1 : description + supprimer */}
+              <div className="mo-card-top">
+                <input
+                  className="line-input mo-poste-nom"
+                  value={ligne.poste}
+                  onChange={(e) => onModifierPoste(ligne.id, { poste: e.target.value })}
+                  placeholder="Description (ex: Pose liner)"
+                />
+                <button className="btn-icon-only btn-danger" onClick={() => onSupprimerPoste(ligne.id)} type="button">✕</button>
+              </div>
 
-              {/* Sélecteur unité */}
-              <select
-                className="mo-unite-select"
-                value={ligne.unite}
-                onChange={(e) =>
-                  onModifierPoste(ligne.id, { unite: e.target.value as UniteFacturation })
-                }
-                title="Type de facturation"
-              >
-                {UNITES.map((u) => (
-                  <option key={u.value} value={u.value}>{u.label}</option>
-                ))}
-              </select>
+              {/* Ligne 2 : unité + calcul + total */}
+              <div className="mo-card-bottom">
+                <select
+                  className="mo-unite-select"
+                  value={ligne.unite}
+                  onChange={(e) => onModifierPoste(ligne.id, { unite: e.target.value as UniteFacturation })}
+                >
+                  {UNITES.map((u) => (
+                    <option key={u.value} value={u.value}>{u.label}</option>
+                  ))}
+                </select>
 
-              {/* Quantité — masquée si forfait fixe */}
-              {ligne.unite !== 'forfait' && (
-                <>
-                  <input
-                    className="line-input line-number"
-                    type="number"
-                    min={0}
-                    step={0.5}
-                    value={ligne.quantite}
-                    onChange={(e) =>
-                      onModifierPoste(ligne.id, { quantite: parseFloat(e.target.value) || 0 })
-                    }
-                    title={`Quantité (${labelUnite(ligne.unite)})`}
-                    placeholder="Qté"
-                  />
-                  <span className="mo-sep">{labelUnite(ligne.unite)} ×</span>
-                </>
-              )}
+                {ligne.unite !== 'forfait' && (
+                  <>
+                    <input
+                      className="line-input mo-input-num"
+                      type="number" min={0} step={0.5}
+                      value={ligne.quantite}
+                      onChange={(e) => onModifierPoste(ligne.id, { quantite: parseFloat(e.target.value) || 0 })}
+                      placeholder="Qté"
+                      title={`Quantité (${labelUnite(ligne.unite)})`}
+                    />
+                    <span className="mo-sep">{labelUnite(ligne.unite)} ×</span>
+                  </>
+                )}
 
-              {/* Taux / montant */}
-              <input
-                className="line-input line-number"
-                type="number"
-                min={0}
-                step={ligne.unite === 'h' ? 1 : 0.5}
-                value={ligne.tauxUnitaire}
-                onChange={(e) =>
-                  onModifierPoste(ligne.id, { tauxUnitaire: parseFloat(e.target.value) || 0 })
-                }
-                title={ligne.unite === 'forfait' ? 'Montant HT' : `Prix unitaire €/${labelUnite(ligne.unite)}`}
-                placeholder={ligne.unite === 'forfait' ? 'Montant €' : 'Prix unit.'}
-              />
-              <span className="mo-sep">
-                {ligne.unite === 'forfait' ? '€ HT' : `€/${labelUnite(ligne.unite)}`}
-              </span>
+                <input
+                  className="line-input mo-input-num"
+                  type="number" min={0} step={1}
+                  value={ligne.tauxUnitaire}
+                  onChange={(e) => onModifierPoste(ligne.id, { tauxUnitaire: parseFloat(e.target.value) || 0 })}
+                  placeholder={ligne.unite === 'forfait' ? 'Montant €' : 'Prix unit.'}
+                  title={ligne.unite === 'forfait' ? 'Montant HT' : `Prix €/${labelUnite(ligne.unite)}`}
+                />
+                <span className="mo-sep">{ligne.unite === 'forfait' ? '€ HT' : `€/${labelUnite(ligne.unite)}`}</span>
 
-              {/* Total ligne */}
-              <span className="mo-ligne-total">{formatEuros(totalLigne(ligne))}</span>
+                <span className="mo-ligne-total">{formatEuros(totalLigne(ligne))}</span>
+              </div>
 
-              <button
-                className="btn-icon-only btn-danger"
-                onClick={() => onSupprimerPoste(ligne.id)}
-                type="button"
-              >
-                ✕
-              </button>
             </div>
           ))}
 
