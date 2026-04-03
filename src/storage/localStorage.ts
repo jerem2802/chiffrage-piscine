@@ -67,7 +67,7 @@ export interface Parametres {
 }
 
 export const PARAMETRES_DEFAUT: Parametres = {
-  tvaRate: 10, // TVA piscine 10%
+  tvaRate: 20,
   securiteSurfacePct: 10,
   tauxHoraireDefaut: 45,
 };
