@@ -8,8 +8,8 @@ export interface Article {
   sousFamille?: string;
   unite: string;
   fournisseur: string;
-  prixPublicHT: number;
-  remiseProPct: number;
+  prixPublicHT: number | null;
+  remiseProPct: number | null;
   prixNetHT: number;
   margePct: number;
   prixVenteHT: number;

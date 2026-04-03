@@ -15,8 +15,8 @@ interface RawArticle {
   reference: string;
   designation: string;
   unit: string;
-  pricePublicHt: number;
-  discountPct: number;
+  pricePublicHt: number | null;
+  discountPct: number | null;
   priceNetHt: number;
   searchText?: string;
   aliases?: string[];
