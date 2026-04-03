@@ -62,19 +62,22 @@ export function DevisLine({ ligne, onModifier, onSupprimer }: DevisLineProps) {
           </select>
         </div>
         <div className="dg-col-qte">
-          <input className="line-input line-number" type="number" min={0} step={0.1}
+          <input className="line-input line-number" type="text" inputMode="decimal"
             value={ligne.quantite}
+            onFocus={(e) => e.target.select()}
             onChange={(e) => onModifier(ligne.id, { quantite: parseFloat(e.target.value) || 0 })} />
           {ligne.article?.unite && <span className="line-unite-badge">{ligne.article.unite}</span>}
         </div>
         <div className="dg-col-achat">
-          <input className="line-input line-number" type="number" min={0} step={0.01}
+          <input className="line-input line-number" type="text" inputMode="decimal"
             value={ligne.prixAchatHT}
+            onFocus={(e) => e.target.select()}
             onChange={(e) => onModifier(ligne.id, { prixAchatHT: parseFloat(e.target.value) || 0 })} />
         </div>
         <div className="dg-col-vente">
-          <input className="line-input line-number" type="number" min={0} step={0.01}
+          <input className="line-input line-number" type="text" inputMode="decimal"
             value={ligne.prixVenteHT}
+            onFocus={(e) => e.target.select()}
             onChange={(e) => onModifier(ligne.id, { prixVenteHT: parseFloat(e.target.value) || 0 })} />
         </div>
         <div className="dg-col-total">{formatEuros(total)}</div>
@@ -141,8 +144,9 @@ export function DevisLine({ ligne, onModifier, onSupprimer }: DevisLineProps) {
               </div>
               <div className="dlm-field">
                 <label className="dlm-label">Quantité {ligne.article?.unite ? `(${ligne.article.unite})` : ''}</label>
-                <input className="dlm-input dlm-number" type="number" min={0} step={0.1}
+                <input className="dlm-input dlm-number" type="text" inputMode="decimal"
                   value={draft.quantite}
+                  onFocus={(e) => e.target.select()}
                   onChange={(e) => setDraft({ ...draft, quantite: parseFloat(e.target.value) || 0 })} />
               </div>
             </div>
@@ -151,8 +155,9 @@ export function DevisLine({ ligne, onModifier, onSupprimer }: DevisLineProps) {
               <div className="dlm-field">
                 <label className="dlm-label">Prix achat HT</label>
                 <div className="dlm-input-wrap">
-                  <input className="dlm-input dlm-number" type="number" min={0} step={0.01}
+                  <input className="dlm-input dlm-number" type="text" inputMode="decimal"
                     value={draft.prixAchatHT}
+                    onFocus={(e) => e.target.select()}
                     onChange={(e) => setDraft({ ...draft, prixAchatHT: parseFloat(e.target.value) || 0 })} />
                   <span className="dlm-suffix">€</span>
                 </div>
@@ -160,8 +165,9 @@ export function DevisLine({ ligne, onModifier, onSupprimer }: DevisLineProps) {
               <div className="dlm-field">
                 <label className="dlm-label">Prix vente HT</label>
                 <div className="dlm-input-wrap">
-                  <input className="dlm-input dlm-number" type="number" min={0} step={0.01}
+                  <input className="dlm-input dlm-number" type="text" inputMode="decimal"
                     value={draft.prixVenteHT}
+                    onFocus={(e) => e.target.select()}
                     onChange={(e) => setDraft({ ...draft, prixVenteHT: parseFloat(e.target.value) || 0 })} />
                   <span className="dlm-suffix">€</span>
                 </div>
